@@ -28,7 +28,11 @@ export function TradingPanel({ onRender }: any) {
         if (logContainer) {
             const entry = document.createElement('div');
             entry.className = 'text-sm mb-2 pb-2 border-b border-gray-700/50';
-            entry.innerHTML = `<span class="text-${color} font-bold">[${type}]</span> ${content}`;
+            // Build with text nodes: `content` comes from the trading agent / LLM and must never be parsed as HTML.
+            const label = document.createElement('span');
+            label.className = `text-${color} font-bold`;
+            label.textContent = `[${type}]`;
+            entry.append(label, document.createTextNode(` ${content}`));
             logContainer.appendChild(entry);
             logContainer.scrollTop = logContainer.scrollHeight;
         }

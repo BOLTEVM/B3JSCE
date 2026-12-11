@@ -97,6 +97,10 @@ export class PythonController extends Controller {
         node.id = data.id;
         node.guiMetadata = data.guiMetadata;
         node.enabled = data.enabled;
+        // Scripts from loaded or shared scenes are UNTRUSTED by default (same as CSharpController.fromJSON).
+        // Pyodide's `import js` reaches the whole page, including an unlocked wallet, so a shared scene
+        // file must never run Python unless the user opts in via PythonController.allowUntrustedScripts.
+        node.isTrusted = false;
         return node;
     }
 }
